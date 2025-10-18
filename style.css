@@ -327,39 +327,70 @@ body {
   transition-timing-function: ease-out;
   transition-duration: 0.4s;
 }
+/* ==== HAPPY DIWALI TEXT ==== */
+/* ===================== HAPPY DIWALI ANIMATION ===================== */
 .diwali-text {
   position: absolute;
-  top: 40%;
+  top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   color: #ffd700;
-  font-size: 60px;
-  font-family: 'Poppins', cursive;
+  font-family: "Poppins", cursive;
+  text-align: center;
   text-shadow: 0 0 20px #ff6600, 0 0 40px #ff3300, 0 0 60px #ff0000;
-  animation: glow 2s ease-in-out infinite alternate, fadeIn 3s ease-in-out;
   z-index: 9999;
+  user-select: none;
+  opacity: 0;
+  animation:
+    fadeIn 2.5s ease-out forwards,
+    glow 2s ease-in-out infinite alternate;
 }
 
+/* ✨ Glowing Effect ✨ */
 @keyframes glow {
   from {
-    text-shadow: 0 0 10px #ff6600, 0 0 20px #ff3300, 0 0 30px #ff0000;
+    text-shadow: 0 0 15px #ff6600, 0 0 30px #ff3300, 0 0 45px #ff0000;
   }
   to {
-    text-shadow: 0 0 30px #ffcc00, 0 0 60px #ff6600, 0 0 90px #ff3300;
+    text-shadow: 0 0 35px #ffcc00, 0 0 70px #ff6600, 0 0 90px #ff3300;
   }
 }
 
+/* 🌟 Smooth Fade-In 🌟 */
 @keyframes fadeIn {
-  0% { opacity: 0; transform: translate(-50%, -60%); }
-  100% { opacity: 1; transform: translate(-50%, -50%); }
-}
-.diwali-text {
-  animation: glow 2s ease-in-out infinite alternate, fadeInOut 5s ease-in-out forwards;
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -60%) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
 }
 
-@keyframes fadeInOut {
-  0% { opacity: 0; transform: translate(-50%, -60%); }
-  20% { opacity: 1; transform: translate(-50%, -50%); }
-  80% { opacity: 1; }
-  100% { opacity: 0; transform: translate(-50%, -40%); }
+/* 📱 Responsive Font Sizes */
+@media (max-width: 480px) {
+  .diwali-text { font-size: 28px; }
 }
+@media (min-width: 481px) and (max-width: 768px) {
+  .diwali-text { font-size: 45px; }
+}
+@media (min-width: 769px) and (max-width: 1200px) {
+  .diwali-text { font-size: 55px; }
+}
+@media (min-width: 1201px) {
+  .diwali-text { font-size: 70px; }
+}
+/* animation:
+  fadeInOut 6s ease-in-out forwards,
+  glow 2s ease-in-out infinite alternate; */
+
+@keyframes fadeInOut {
+  0%   { opacity: 0; transform: translate(-50%, -60%) scale(0.9); }
+  20%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  80%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -40%) scale(1.1); }
+}
+
+
+
