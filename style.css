@@ -327,9 +327,39 @@ body {
   transition-timing-function: ease-out;
   transition-duration: 0.4s;
 }
-.text{
-
+.diwali-text {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #ffd700;
+  font-size: 60px;
+  font-family: 'Poppins', cursive;
+  text-shadow: 0 0 20px #ff6600, 0 0 40px #ff3300, 0 0 60px #ff0000;
+  animation: glow 2s ease-in-out infinite alternate, fadeIn 3s ease-in-out;
+  z-index: 9999;
 }
-.active{
-    
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 10px #ff6600, 0 0 20px #ff3300, 0 0 30px #ff0000;
+  }
+  to {
+    text-shadow: 0 0 30px #ffcc00, 0 0 60px #ff6600, 0 0 90px #ff3300;
+  }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translate(-50%, -60%); }
+  100% { opacity: 1; transform: translate(-50%, -50%); }
+}
+.diwali-text {
+  animation: glow 2s ease-in-out infinite alternate, fadeInOut 5s ease-in-out forwards;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translate(-50%, -60%); }
+  20% { opacity: 1; transform: translate(-50%, -50%); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -40%); }
 }
